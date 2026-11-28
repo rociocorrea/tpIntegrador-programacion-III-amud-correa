@@ -34,10 +34,6 @@ app.use("/api/sales", salesRoutes);
 //Rutas de autenticacion
 app.use("/", authRoutes);
 
-//Esto es de testing, borrar luego
-app.get("/", (req, res) => {res.send("Hola desde Express.js!");
-});
-
 //Esto se podría dejar
 app.listen(PORT, () => {
     console.log(`Servidor corriendo en http://localhost:${PORT}`);

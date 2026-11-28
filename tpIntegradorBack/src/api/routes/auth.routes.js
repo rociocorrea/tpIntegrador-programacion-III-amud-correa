@@ -4,6 +4,7 @@ import { getLogin, logout, validateLogin } from "../controllers/auth.controllers
 const router = Router();
 
 //Vista del login
+router.get("/", getLogin);
 router.get("/login", getLogin);
 
 //Endpont que atendera las peticiones POST a /login
