@@ -42,88 +42,9 @@ getProductForm.addEventListener("submit", async (event) => {
     }
 });
 
-async function renderizarModifProducto(product) {
-    let htmlPut = `<form id="update-form">
-                                <input type="hidden" name="id" id="idProd" value="${product.id}">
-                                <label for="categoryProduct">Categoría</label>
-                                    <select name="category" id="categoryProduct" required>
-                                        <option value="belleza">Belleza</option>
-                                        <option value="farmacia">Farmacia</option>
-                                    </select>
-
-                                <label for="imageProduct">Imagen</label>
-                                <input type="text" name="image" id="imageProduct" value="${product.image}" required>
-
-                                <label for="nameProduct">Nombre</label>
-                                <input type="text" name="name" id="nameProduct" value="${product.name}" required>
-
-                                <label for="priceProduct">Precio</label>
-                                <input type="number" name="price" id="priceProduct" min="1" value="${product.price}" required>
-
-                                <label for="activeProduct">Estado</label>
-                                    <select name="active" id="activeProduct" required>
-                                        <option value="1">Activo</option>
-                                        <option value="0">Inactivo</option>
-                                    </select>
-
-                                <input type="submit" class="boton" value="Modificar">
-
-                            </form>`;
-    updateProductForm.innerHTML = htmlPut;
-
-    updateProductForm.addEventListener("submit", async (event) => {
-
-        event.preventDefault();
-        const formData = new FormData(event.target);
-        const formObjt = Object.fromEntries(formData.entries());
-
-        formObjt.price = Number(formObjt.price);
-        formObjt.active = Number(formObjt.active);
-        formObjt.name = formObjt.name.trim();
-
-        const errors = validateForm(formObjt);
-
-        if (errors.length > 0) {
-            console.log(errors);
-            return mostrarListaErrores(errors);
-        }
-
-        try {
-            const response = await fetch(`${urlBase}/api/products`, {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(formObjt)
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                updateProductForm.innerHTML = "";
-
-                if (data.listaErrores) {
-                    return mostrarListaErrores(data.listaErrores)
-                }
-
-                console.error(data.message);
-                return mostrarError(data.message);
-            }
-
-            updateProductForm.innerHTML = "";
-            contenedorProducto.innerHTML = "";
-            alert(data.message); //Reemplazar por mensaje de éxito
-
-        } catch (error) {
-            console.error("Error al obtener producto: ", error);
-            return mostrarError("Error de conexión con el servidor");
-        }
-    });
-}
-
 async function eliminarProducto(id) {
     try {
-        const response = await fetch(`${urlBase}/api/products/${productIdFound}`, {
+        const response = await fetch(`${urlBase}/api/products/${id}`, {
             method: "DELETE"
         });
 

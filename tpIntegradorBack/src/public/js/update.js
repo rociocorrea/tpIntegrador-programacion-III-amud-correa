@@ -1,7 +1,7 @@
 const urlBase = "http://localhost:3000";
 const contenedorProducto = document.getElementById("contenedor-producto");
 const getProductForm = document.getElementById("product-form");
-const updateProductForm = document.getElementById("update-formulario");
+const updateProductForm = document.getElementById("formulario-update");
 const errorContainer = document.getElementById("errors");
 const limiteCaracteres = 30;
 
@@ -43,6 +43,8 @@ getProductForm.addEventListener("submit", async (event) => {
 });
 
 async function renderizarModifProducto(product) {
+    errorContainer.innerHTML = "";
+
     let htmlPut = `<form id="update-form">
                                 <input type="hidden" name="id" id="idProd" value="${product.id}">
                                 <label for="categoryProduct">Categoría</label>
@@ -71,9 +73,12 @@ async function renderizarModifProducto(product) {
                             </form>`;
     updateProductForm.innerHTML = htmlPut;
 
-    updateProductForm.addEventListener("submit", async (event) => {
+    const formularioUpdate = document.getElementById("update-form");
+
+    formularioUpdate.addEventListener("submit", async (event) => {
 
         event.preventDefault();
+        errorContainer.innerHTML = "";
         const formData = new FormData(event.target);
         const formObjt = Object.fromEntries(formData.entries());
 
@@ -112,36 +117,13 @@ async function renderizarModifProducto(product) {
 
             updateProductForm.innerHTML = "";
             contenedorProducto.innerHTML = "";
-            alert(data.message); //Reemplazar por mensaje de éxito
+            alert(data.message);
 
         } catch (error) {
             console.error("Error al obtener producto: ", error);
             return mostrarError("Error de conexión con el servidor");
         }
     });
-}
-
-async function eliminarProducto(id) {
-    try {
-        const response = await fetch(`${urlBase}/api/products/${productIdFound}`, {
-            method: "DELETE"
-        });
-        console.log(response); //Borrar
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            console.error(data.message);
-            return mostrarError(data.message);
-        }
-
-        alert(data.message);
-        contenedorProducto.innerHTML = "";
-
-    } catch (error) {
-        console.error("Error al eliminar producto: ", error);
-        return mostrarError("Error de conexión con el servidor");
-    }
 }
 
 function renderizarProducto(producto) {
@@ -206,7 +188,7 @@ function validateForm(data) {
         errors.push("Faltan campos requeridos");
     }
 
-    if (name.length < 2) {
+    if (!name || name.length < 2) {
         errors.push("El nombre debe tener más de dos caracteres");
     }
 
@@ -214,7 +196,7 @@ function validateForm(data) {
         errors.push("El precio debe ser un número mayor a cero");
     }
 
-    if (image.trim().length < 2) {
+    if (!image || image.trim().length < 2) {
         errors.push("El enlace de la imagen debe tener más de dos caracteres");
     }
 
