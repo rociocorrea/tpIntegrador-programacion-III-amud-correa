@@ -1,4 +1,4 @@
-:root{
+:root {
     --color-principal: rgb(23, 50, 11);
 }
 
@@ -16,19 +16,20 @@ header {
     padding: 35px;
 }
 
-.header-ul{
+.header-ul {
     display: flex;
-    align-items: center; /* Alinea verticalmente los enlaces y el botón Logout */
+    align-items: center;
+    /* Alinea verticalmente los enlaces y el botón Logout */
     gap: 1.5rem;
-    list-style: none;    
+    list-style: none;
     margin: 0;
     padding: 0;
     margin-left: 30px;
 }
 
 li a {
-  text-decoration: none;
-  color: white;
+    text-decoration: none;
+    color: white;
 }
 
 .btn-logout {
@@ -41,7 +42,7 @@ li a {
     font-size: 14px;
 }
 
-h1{
+h1 {
     margin-left: 30px;
     color: white;
     margin-top: 0;
@@ -49,7 +50,8 @@ h1{
     justify-content: center;
 }
 
-h4, p{
+h4,
+p {
     margin: 0%;
 }
 
@@ -65,13 +67,13 @@ h4, p{
     margin-top: 10px;
 }
 
-#contenedor-productos{
+#contenedor-productos {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
 }
 
-#contenedor-producto{
+#contenedor-producto {
     display: flex;
     flex-wrap: wrap;
     flex-direction: column;
@@ -79,7 +81,7 @@ h4, p{
     align-items: center;
 }
 
-.card-producto{
+.card-producto {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -88,10 +90,10 @@ h4, p{
     border-style: solid;
     margin: 30px;
     width: 300px;
-    height: 260px;
+    min-height: 260px;
 }
 
-.card-producto-get{
+.card-producto-get {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -100,21 +102,23 @@ h4, p{
     border-color: var(--color-principal);
     border-style: solid;
     margin-top: 20px;
-    width: 300px;
-    height: 260px;
+    width: 90%;
+    max-width: 300px;
+    min-height: 260px;
 }
 
-.card-img{
+.card-img {
     width: 150px;
     height: 150px;
     margin-bottom: 15px;
+    object-fit: contain;
 }
 
-.card-producto-deshabilitada{
+.card-producto-deshabilitada {
     opacity: 0.5;
 }
 
-.error{
+.error {
     color: var(--color-principal);
     border-radius: 15px;
     border: solid;
@@ -129,29 +133,33 @@ h4, p{
 }
 
 /* GET */
-.titulo{
+.titulo {
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative
 }
 
-.formulario{
+.formulario {
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     padding-top: 20px;
 }
 
-#product-form, #create-form, #update-form, #user-form{
+#product-form,
+#create-form,
+#update-form,
+#user-form {
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     justify-content: center;
-    width: 30%;
+    width: 90%;
+    max-width: 400px;
 }
 
-.boton{
+.boton {
     color: white;
     background-color: var(--color-principal);
     border-radius: 5px;
@@ -161,7 +169,7 @@ h4, p{
     border: none;
 }
 
-.boton-crear{
+.boton-crear {
     color: white;
     background-color: var(--color-principal);
     border-radius: 5px;
@@ -173,11 +181,12 @@ h4, p{
     left: calc(50% + 220px);
 }
 
-#btn-modificar, #btn-eliminar {
+#btn-modificar,
+#btn-eliminar {
     cursor: pointer;
 }
 
-.iconos{
+.iconos {
     color: var(--color-principal);
     display: flex;
     justify-content: center;
@@ -189,13 +198,13 @@ h4, p{
     margin-top: 20px;
 }
 
-#errors{
+#errors {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.centrado{
+.centrado {
     text-align: center;
 }
 
@@ -205,4 +214,86 @@ h4, p{
     width: 90%;
     max-width: 400px;
     margin: 0 auto;
+    gap: 8px;
+}
+
+@media (max-width: 750px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 10px;
+    }
+
+    .icono {
+        position: static;
+        width: 60px;
+        height: 60px;
+    }
+
+    header nav {
+        width: 100%;
+    }
+
+    .header-ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-left: 0;
+    }
+
+    .header-ul a {
+        font-size: 14px;
+    }
+
+    .btn-logout {
+        font-size: 13px;
+    }
+
+    .footer {
+        margin: 20px 10px;
+        font-size: 13px;
+    }
+
+    .form-login {
+        width: 90%;
+    }
+
+    #contenedor-productos {
+        padding: 10px;
+    }
+
+    .card-producto {
+        width: 90%;
+        max-width: 300px;
+        margin: 10px;
+    }
+
+    .titulo {
+        padding: 0 15px;
+        text-align: center;
+    }
+
+    .titulo h2 {
+        font-size: 22px;
+    }
+
+    #contenedor-producto {
+        padding: 0 10px;
+    }
+
+    .card-producto-get {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    #errors {
+        padding: 0 10px;
+    }
+
+    .error {
+        padding: 15px;
+        margin: 15px 0;
+        text-align: center;
+    }
 }
