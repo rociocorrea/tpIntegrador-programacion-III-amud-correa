@@ -1,4 +1,5 @@
 import AuthModels from "../models/auth.models.js";
+import bcrypt from "bcrypt";
 
 export const getLogin = (req, res) =>{
     res.render("login",{
@@ -6,7 +7,6 @@ export const getLogin = (req, res) =>{
         about: "Login de usuario admin"
     });
 }
-
 
 export const validateLogin = async (req, res) =>{
     try {
@@ -21,7 +21,7 @@ export const validateLogin = async (req, res) =>{
             });
         }
 
-        const [rows] = await AuthModels.selectUser(email, password)
+        const [rows] = await AuthModels.selectUser(email);
 
         //Chequeamos que exista el usuario
         if(rows.length === 0){
@@ -33,6 +33,15 @@ export const validateLogin = async (req, res) =>{
         }
 
         const user = rows[0];
+        const passwordValid = await bcrypt.compare(password, user.password);
+
+        if (!passwordValid) {
+            return res.render("login", {
+                title: "Login usuario",
+                about: "Login de usuario admin",
+                error: "Credenciales incorrectas"
+            });
+        }
 
         //Guardamos la sesion
         req.session.user = {
