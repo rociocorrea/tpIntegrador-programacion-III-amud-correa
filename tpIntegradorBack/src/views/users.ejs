@@ -1,0 +1,31 @@
+<%- include("partials/head.ejs") %>
+    <%- include("partials/header.ejs") %>
+
+        <main>
+            <section class="titulo">
+                <h2><%- title %></h2>
+            </section>
+            <section class="formulario">
+                <form id="user-form" action="/users" method="POST">
+                    <label for="nombreUser">Nombre</label>
+                    <input type="text" name="nombre" id="nombreUser" required>
+
+                    <label for="emailUser">Email</label>
+                    <input type="email" name="email" id="emailUser" required>
+
+                    <label for="passwordUser">Contraseña</label>
+                    <input type="password" name="password" id="passwordUser" required>
+
+                    <input type="submit" class="boton" value="Crear">
+
+
+                    <% if (typeof message !=="undefined" ) {%>
+                        <p class="mensaje error centrado">
+                            <%= message %>
+                        </p>
+                        <% } %>
+                </form>
+            </section>
+        </main>
+
+        <%- include("partials/footer.ejs") %>

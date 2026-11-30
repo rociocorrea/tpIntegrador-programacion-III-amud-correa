@@ -31,13 +31,14 @@ li a {
   color: white;
 }
 
-#btn-logout {
-    margin-left: 50px;
-    margin-right: 10px;
-    padding: 8px 15px;
-    color: white;
-    position: absolute;
-    right: 20px;
+.btn-logout {
+    color: var(--color-principal);
+    background-color: white;
+    cursor: pointer;
+    border: none;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 14px;
 }
 
 h1{
@@ -143,7 +144,7 @@ h4, p{
     padding-top: 20px;
 }
 
-#product-form, #create-form, #update-form{
+#product-form, #create-form, #update-form, #user-form{
     display: flex;
     flex-direction: column; 
     justify-content: center;

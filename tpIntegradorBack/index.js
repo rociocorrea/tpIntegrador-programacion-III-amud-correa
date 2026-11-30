@@ -2,11 +2,9 @@ import express from "express";
 import environments from "./src/api/config/environments.js";
 import cors from "cors";
 import { logger } from "./src/api/middlewares/middlewares.js";
-import { authRoutes, productRoutes, viewRoutes, salesRoutes } from "./src/api/routes/index.js";
+import { authRoutes, productRoutes, viewRoutes, salesRoutes, userRoutes } from "./src/api/routes/index.js";
 import {__dirname, join} from "./src/api/utils/index.js"
 import session from "express-session";
-
-//Configuramos EJS como motor de plantilla
 
 const app = express();
 const { port, session_key} = environments
@@ -30,6 +28,7 @@ app.use(session({
 app.use("/api/products", productRoutes);
 app.use("/dashboard", viewRoutes);
 app.use("/api/sales", salesRoutes);
+app.use("/users", userRoutes);
 
 //Rutas de autenticacion
 app.use("/", authRoutes);
